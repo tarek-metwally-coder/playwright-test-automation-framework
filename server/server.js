@@ -62,6 +62,13 @@ app.get('/orders', (req, res) => {
   res.json(orders);
 });
 
+app.get('/products',(req,res)=>{
+  res.json(products);
+});
+
+app.get('/users',(req,res)=>{
+  res.json(users);
+});
 // ---------------- START SERVER ----------------
 app.listen(3000, () => {
   console.log('Mock API running on http://localhost:3000');

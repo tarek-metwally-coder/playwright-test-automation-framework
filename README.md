@@ -1,7 +1,7 @@
 # E-commerce Test Automation Framework
 
 ## Overview
-A Playwright-based test automation framework demonstrating API and UI testing for an e-commerce workflow.
+A Playwright-based test automation framework demonstrating API testing for an e-commerce workflow.
 
 ## Tech Stack
 - Playwright
@@ -10,23 +10,12 @@ A Playwright-based test automation framework demonstrating API and UI testing fo
 - Mock REST API (Express)
 
 ## Features
-- API testing (CRUD operations)
-- UI end-to-end smoke test
-- Test isolation and reusable helpers
-- Deterministic test data
-- Session handling via storageState
+- API testing for users, products, and orders
+- Mock REST API using Express (in-memory database)
+- Request/response validation testing
+- Negative and edge-case test coverage
 
-## Test Coverage
-### API Tests
-- Create order (happy path)
-- Validation scenarios
-- Negative cases
-- Error handling
 
-### UI Tests
-- User login
-- Product browsing
-- Purchase flow (smoke test)
 
 ## How to Run
 ```bash
@@ -34,6 +23,23 @@ npm install
 npx playwright test
 ```
 
+## Key Design Decisions
+- Uses a mock Express backend instead of external APIs for deterministic testing
+- Fully isolated in-memory data store (no database dependency)
+- Tests are independent and can run in any order
+
+## Project Structure
+```
+├── helpers/            # reusable test utilities (extendable)
+├── tests/              # Playwright API tests
+├── server/             # Express mock API
+├── playwright.config   # Playwright config
+└── package.json
+```
 ## Purpose
 
-Built to demonstrate real-world test automation architecture and Playwright usage.
+This repository serves as both:
+- A demonstration of API test automation using Playwright
+- A reusable template for future Playwright-based test projects
+
+UI/E2E testing was intentionally excluded to keep the scope focused on API validation.
